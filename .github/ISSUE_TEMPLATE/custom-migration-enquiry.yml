@@ -1,0 +1,81 @@
+name: Custom migration enquiry
+description: Request a discussion about a custom SharePoint, SQL, or document migration solution.
+title: "Custom migration enquiry: "
+labels:
+  - enquiry
+  - enterprise-migration
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest in a custom SharePoint migration solution.
+
+        Please share only non-sensitive details. Do not include passwords, secrets, confidential documents, production connection strings, or private customer data.
+  - type: input
+    id: organisation
+    attributes:
+      label: Organisation
+      description: Company or organisation name.
+      placeholder: Contoso Ltd
+    validations:
+      required: false
+  - type: dropdown
+    id: source
+    attributes:
+      label: Source environment
+      options:
+        - SharePoint Server 2016
+        - SharePoint Server 2019
+        - SharePoint Server Subscription Edition
+        - SQL-backed custom document system
+        - File share / network drive document repository
+        - Mixed or unknown
+    validations:
+      required: true
+  - type: dropdown
+    id: target
+    attributes:
+      label: Target environment
+      options:
+        - SharePoint Online / Microsoft 365
+        - SharePoint Server Subscription Edition
+        - Hybrid
+        - Not decided yet
+    validations:
+      required: true
+  - type: textarea
+    id: estate
+    attributes:
+      label: Migration estate
+      description: Approximate farms, content databases, libraries, document count, data volume, and user count.
+      placeholder: "Example: 2 farms, 12 content DBs, 25 libraries, 1.4 TB, 3,000 users"
+    validations:
+      required: true
+  - type: textarea
+    id: integrations
+    attributes:
+      label: Integrations and metadata
+      description: Describe SQL tables, custom applications, metadata, workflow, retention, or document path dependencies.
+      placeholder: "Example: SQL table stores DocumentId, UNC path, client code, retention code, owner SID, workflow status"
+    validations:
+      required: false
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Required outcome
+      description: What should the custom migration solution help you achieve?
+      placeholder: "Example: migrate to SharePoint Online with metadata preserved, immutable backups, validation reports, and a phased cutover"
+    validations:
+      required: true
+  - type: dropdown
+    id: timeline
+    attributes:
+      label: Timeline
+      options:
+        - Urgent: 0-30 days
+        - 1-3 months
+        - 3-6 months
+        - 6+ months
+        - Planning only
+    validations:
+      required: true
